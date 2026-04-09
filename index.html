@@ -3,52 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Matura Planner</title>
+<title>Matura Planner PRO</title>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Matura">
 
 <style>
-/* Reset i optymalizacja pod mobile */
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: #f2f2f7; /* Kolor tła iOS */
+  font-family: -apple-system, system-ui, sans-serif;
+  background: #f2f2f7;
   margin: 0;
   padding: 10px;
-  padding-bottom: 50px;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 header {
-  background: #007aff; /* Niebieski iOS */
+  background: #007aff;
   color: white;
   text-align: center;
-  padding: 20px 15px;
+  padding: 15px;
   border-radius: 12px;
-  font-size: 20px;
   font-weight: bold;
-  margin-bottom: 15px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
 nav {
   display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: 5px;
+  margin-bottom: 15px;
 }
 
 nav button {
   flex: 1;
-  padding: 12px 5px;
+  padding: 10px 2px;
   background: white;
   color: #007aff;
   border: 1px solid #007aff;
-  border-radius: 10px;
+  border-radius: 8px;
   font-weight: 600;
-  font-size: 13px;
-  cursor: pointer;
+  font-size: 12px;
 }
 
 nav button.active {
@@ -62,140 +59,157 @@ section {
   padding: 15px;
   border-radius: 15px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  animation: fadeIn 0.3s ease;
 }
 
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-h2 { color: #1c1c1e; font-size: 22px; margin-top: 0; }
-
-/* Kalendarz mobilny - Przewijanie poziome */
-.cal-container {
+/* POPRAWIONY KALENDARZ Z KRATKAMI */
+.scroll-wrapper {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 8px;
-  border: 1px solid #ddd;
+  border: 1px solid #c6c6c8;
 }
 
-#calendar {
-  display: grid;
-  grid-template-columns: 60px repeat(7, 120px);
-  background: #ddd;
-  gap: 1px;
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  min-width: 600px; /* Wymusza przewijanie boczne zamiast ściskania */
 }
 
-#calendar div { background: white; min-height: 50px; }
+th, td {
+  border: 1px solid #c6c6c8; /* Wyraźne siwe kratki */
+  text-align: center;
+  padding: 0;
+  height: 45px;
+}
 
-#calendar .header {
+th {
   background: #f2f2f7;
+  font-size: 11px;
   font-weight: bold;
-  text-align: center;
-  padding: 10px 0;
-  font-size: 12px;
+  color: #1c1c1e;
 }
 
-.hour {
-  background: #f8f8f8 !important;
-  text-align: center;
-  font-size: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.hour-col {
+  background: #f2f2f7;
+  font-size: 10px;
+  width: 50px;
+  font-weight: bold;
 }
 
 textarea {
   width: 100%;
-  height: 100%;
+  height: 43px;
   border: none;
   padding: 5px;
   font-size: 12px;
-  background: transparent;
+  background: #ffffff;
+  display: block;
+  resize: none;
 }
 
-/* Lista pytań jawnych */
+/* Listy i Quiz */
 ol { padding-left: 20px; }
-li { margin-bottom: 15px; line-height: 1.4; color: #3a3a3c; }
-
-/* Quiz */
-#answers { display: grid; gap: 10px; margin-top: 20px; }
-.option {
-  padding: 15px;
-  background: #f2f2f7;
-  border: none;
-  border-radius: 12px;
-  text-align: left;
-  font-size: 16px;
-  transition: background 0.2s;
-}
-.option:active { background: #d1d1d6; }
-
-button.primary {
-  width: 100%;
-  background: #34c759; /* Zielony iOS */
-  color: white;
-  border: none;
-  padding: 15px;
-  border-radius: 12px;
-  font-size: 17px;
-  font-weight: bold;
-  margin-top: 20px;
-}
+li { margin-bottom: 12px; font-size: 14px; color: #3a3a3c; border-bottom: 1px solid #f2f2f7; padding-bottom: 5px; }
+#answers { display: grid; gap: 10px; margin-top: 15px; }
+.option { padding: 15px; background: #f2f2f7; border: none; border-radius: 12px; text-align: left; font-size: 15px; }
+.primary { width: 100%; background: #34c759; color: white; border: none; padding: 15px; border-radius: 12px; font-weight: bold; margin-top: 15px; }
 </style>
 </head>
 <body>
 
-<header>📚 Matura Planner</header>
+<header>📚 Matura Planner PRO</header>
 
-<nav id="mainNav">
+<nav>
   <button onclick="showSection('planner')" id="btn-planner" class="active">Planner</button>
-  <button onclick="showSection('jawne')" id="btn-jawne">Pytania</button>
+  <button onclick="showSection('jawne')" id="btn-jawne">Pytania Jawne</button>
   <button onclick="startQuiz()" id="btn-quiz">Quiz</button>
 </nav>
 
 <section id="planner" style="display: block;">
-  <h2>Twój tydzień</h2>
-  <div class="cal-container">
-    <div id="calendar"></div>
+  <h2 style="font-size: 18px;">Tygodniowy Rozkład</h2>
+  <div class="scroll-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th class="hour-col">Godz.</th>
+          <th>Pon</th><th>Wt</th><th>Śr</th><th>Czw</th><th>Pt</th><th>Sob</th><th>Nie</th>
+        </tr>
+      </thead>
+      <tbody id="calendar-body"></tbody>
+    </table>
   </div>
 </section>
 
 <section id="jawne">
-  <h2>Pytania jawne – Polski</h2>
-  <ol id="listaPytan"></ol>
+  <h2 style="font-size: 18px;">Lista pytań jawnych (Polski)</h2>
+  <ol>
+    <li><strong>Cierpienie niezawinione</strong> – Księga Hioba</li>
+    <li><strong>Niestałość świata</strong> – Księga Koheleta</li>
+    <li><strong>Wizja końca świata</strong> – Apokalipsa św. Jana</li>
+    <li><strong>Poświęcenie dla wartości</strong> – Mitologia (Prometeusz)</li>
+    <li><strong>Wina i kara</strong> – Mitologia (Syzyf/Tantal)</li>
+    <li><strong>Miłość silniejsza niż śmierć</strong> – Mitologia (Orfeusz i Eurydyka)</li>
+    <li><strong>Heroizm wobec losu</strong> – Iliada Homera</li>
+    <li><strong>Prawa boskie vs ludzkie</strong> – Antygona Sofoklesa</li>
+    <li><strong>Człowiek wobec przeznaczenia</strong> – Antygona Sofoklesa</li>
+    <li><strong>Cierpiąca matka</strong> – Lament świętokrzyski</li>
+    <li><strong>Taniec śmierci (Danse Macabre)</strong> – Rozmowa Mistrza Polikarpa ze Śmiercią</li>
+    <li><strong>Wzorzec rycerza</strong> – Pieśń o Rolandzie</li>
+    <li><strong>Odpowiedzialność moralna</strong> – Makbet Szekspira</li>
+    <li><strong>Wpływ władzy na człowieka</strong> – Makbet Szekspira</li>
+    <li><strong>Dobra materialne a szczęście</strong> – Skąpiec Moliera</li>
+    <li><strong>Konflikt pokoleń</strong> – Skąpiec Moliera</li>
+    <li><strong>Wady ludzkie w satyrze</strong> – Satyry Krasickiego</li>
+    <li><strong>Duch vs Rozum</strong> – Romantyczność Mickiewicza</li>
+    <li><strong>Mesjanizm polski</strong> – Dziady cz. III Mickiewicza</li>
+    <li><strong>Społeczeństwo wobec zaborcy</strong> – Dziady cz. III</li>
+    <li><strong>Rola snów i widzeń</strong> – Dziady cz. III</li>
+    <li><strong>Miłość niszcząca</strong> – Lalka Prusa (Wokulski)</li>
+    <li><strong>Praca jako pasja</strong> – Lalka Prusa (Geist/Ochocki)</li>
+    <li><strong>Konfrontacja marzeń</strong> – Lalka Prusa</li>
+  </ol>
 </section>
 
 <section id="quiz">
-  <h2 id="question"></h2>
+  <h2 id="question" style="font-size: 17px;"></h2>
   <div id="answers"></div>
 </section>
 
 <section id="result">
   <center>
     <h2 id="score"></h2>
-    <button class="primary" onclick="restartQuiz()">Spróbuj ponownie</button>
+    <button class="primary" onclick="restartQuiz()">Zacznij od nowa</button>
   </center>
 </section>
 
 <script>
-// Dane pytań jawnych (skrócone w kodzie dla przejrzystości, ale w aplikacji będą wszystkie)
-const pytaniaData = [
-    "Motyw cierpienia niezawinionego (Księga Hioba)",
-    "Człowiek wobec niestałości świata (Księga Koheleta)",
-    "Wizja końca świata (Apokalipsa św. Jana)",
-    "Poświęcenie się w imię wyższych wartości (Mitologia)",
-    "Prawa boskie a prawa ludzkie (Antygona)",
-    "Moralna odpowiedzialność za czyny (Makbet)",
-    "Mesjanizm jako idea poświęcenia (Dziady cz. III)",
-    "Konfrontacja marzeń z rzeczywistością (Lalka)"
-    // ... tutaj możesz dopisać resztę z poprzedniego kodu
-];
+const days = ["Pon","Wt","Śr","Czw","Pt","Sob","Nie"];
+const hours = ["08:00","10:00","12:00","14:00","16:00","18:00","20:00","22:00"];
 
-// Inicjalizacja listy pytań
-const lista = document.getElementById('listaPytan');
-pytaniaData.forEach(p => {
-    let li = document.createElement('li');
-    li.innerHTML = `<strong>${p}</strong>`;
-    lista.appendChild(li);
-});
+function loadCalendar(){
+  const body = document.getElementById("calendar-body");
+  body.innerHTML = "";
+  hours.forEach(hour => {
+    const row = document.createElement("tr");
+    const hCell = document.createElement("td");
+    hCell.className = "hour-col";
+    hCell.innerText = hour;
+    row.appendChild(hCell);
+    
+    days.forEach(day => {
+      const td = document.createElement("td");
+      const key = `note_${day}_${hour}`;
+      const ta = document.createElement("textarea");
+      ta.value = localStorage.getItem(key) || "";
+      ta.placeholder = "...";
+      ta.oninput = () => localStorage.setItem(key, ta.value);
+      td.appendChild(ta);
+      row.appendChild(td);
+    });
+    body.appendChild(row);
+  });
+}
 
 function showSection(id){
   document.querySelectorAll("section").forEach(s=>s.style.display="none");
@@ -204,70 +218,45 @@ function showSection(id){
   document.getElementById('btn-'+id).classList.add("active");
 }
 
-const days = ["Pon","Wt","Śr","Czw","Pt","Sob","Nie"];
-const hours = ["8:00","10:00","12:00","14:00","16:00","18:00","20:00"];
-
-function loadCalendar(){
-  const cal = document.getElementById("calendar");
-  cal.innerHTML="";
-  cal.appendChild(document.createElement("div"));
-  days.forEach(d=>{
-    const div=document.createElement("div");
-    div.className="header";
-    div.innerText=d;
-    cal.appendChild(div);
-  });
-  
-  hours.forEach(hour=>{
-    const hDiv = document.createElement("div");
-    hDiv.className="hour";
-    hDiv.innerText=hour;
-    cal.appendChild(hDiv);
-    days.forEach(day=>{
-      const key = `note_${day}_${hour}`;
-      const div = document.createElement("div");
-      const ta = document.createElement("textarea");
-      ta.value = localStorage.getItem(key) || "";
-      ta.onchange = ()=>{ localStorage.setItem(key, ta.value); }
-      div.appendChild(ta);
-      cal.appendChild(div);
-    });
-  });
-}
-
-// Reszta logiki Quizu (taka sama jak w Twoim kodzie)
 const quizData=[
-  {q:"Kto napisał „Lalkę\"?", a:["Mickiewicz","Prus","Sienkiewicz","Żeromski"], correct:1},
-  {q:"Konflikt między prawem boskim a ludzkim?", a:["Makbet","Antygona","Lalka","Ferdydurke"], correct:1},
-  {q:"Kto jest autorem 'Romantyczności'?", a:["Adam Mickiewicz","Bolesław Prus","Jan Parandowski","Ignacy Krasicki"], correct:0},
-  {q:"Mesjanizm jako idea poświęcenia dotyczy:", a:["Dziadów cz. III","Lalki","Makbeta","Iliady"], correct:0}
+  {q:"W którym utworze występuje motyw 'Danse Macabre'?", a:["Lament świętokrzyski","Rozmowa Mistrza Polikarpa","Dziady cz. III","Makbet"], correct:1},
+  {q:"Kto jest idealnym wzorcem rycerza średniowiecznego?", a:["Wokulski","Roland","Makbet","Hektor"], correct:1},
+  {q:"Główny bohater 'Lalki' to:", a:["Stanisław Wokulski","Julian Ochocki","Ignacy Rzecki","Tomasz Łęcki"], correct:0},
+  {q:"W którym mieście rozgrywa się akcja 'Lalki'?", a:["Kraków","Wilno","Warszawa","Paryż"], correct:2},
+  {q:"Antygona sprzeciwiła się woli:", a:["Hajmona","Kreon","Edypa","Ismeny"], correct:1},
+  {q:"Autorem 'Skąpca' jest:", a:["Szekspir","Molier","Krasicki","Mickiewicz"], correct:1},
+  {q:"'Winien i kara' w mitologii dotyczy m.in.:", a:["Syzyfa","Prometeusza","Heraklesa","Odyseusza"], correct:0},
+  {q:"Kto napisał 'Satyry'?", a:["Jan Kochanowski","Ignacy Krasicki","Adam Mickiewicz","Bolesław Prus"], correct:1},
+  {q:"Mesjanizm to koncepcja przypisująca Polsce rolę:", a:["Przedmurza chrześcijaństwa","Chrystusa narodów","Więzienia ludów","Winnicy Pańskiej"], correct:1},
+  {q:"Jak nazywała się ukochana Wokulskiego?", a:["Izabela Łęcka","Helena Stawska","Prezesowa Zasławska","Kazimiera Wąsowska"], correct:0},
+  {q:"Gdzie toczy się akcja 'Makbeta'?", a:["Anglia","Szkocja","Dania","Norwegia"], correct:1},
+  {q:"Wizja końca świata zawarta jest w:", a:["Ewangelii","Księdze Hioba","Apokalipsie św. Jana","Genesis"], correct:2}
 ];
 
 let qIndex=0, score=0;
 function startQuiz(){ showSection("quiz"); qIndex=0; score=0; showQuestion(); }
 function showQuestion(){
   const q=quizData[qIndex];
-  document.getElementById("question").innerText=q.q;
-  const answers=document.getElementById("answers");
-  answers.innerHTML="";
+  document.getElementById("question").innerText = `Pytanie ${qIndex+1}/${quizData.length}: ${q.q}`;
+  const ansDiv=document.getElementById("answers");
+  ansDiv.innerHTML="";
   q.a.forEach((ans,i)=>{
     const btn=document.createElement("button");
     btn.className="option";
     btn.innerText=ans;
-    btn.onclick=()=>answer(i);
-    answers.appendChild(btn);
+    btn.onclick=()=> { 
+      if(i===q.correct) score++; 
+      qIndex++; 
+      if(qIndex<quizData.length) showQuestion(); 
+      else showResult(); 
+    };
+    ansDiv.appendChild(btn);
   });
-}
-function answer(i){
-  if(i===quizData[qIndex].correct) score++;
-  qIndex++;
-  if(qIndex<quizData.length) showQuestion();
-  else showResult();
 }
 function showResult(){
   document.getElementById("quiz").style.display="none";
   document.getElementById("result").style.display="block";
-  document.getElementById("score").innerText = "Twój wynik: "+score+"/"+quizData.length;
+  document.getElementById("score").innerText = "Twój wynik to: "+score+"/"+quizData.length;
 }
 function restartQuiz(){ startQuiz(); }
 
